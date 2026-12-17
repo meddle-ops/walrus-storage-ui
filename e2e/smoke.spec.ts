@@ -1,5 +1,6 @@
 // Smoke tests of the built app (the e2e build): the shell mounts without an uncaught error, the wallet connects through the app's own
 // dialog, and the owned-blob list shows what the chain would, with the actions each blob is offered.
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { E2E_BLOBS } from '../src/e2e-data.js'
 import { copies, open } from './open.js'
@@ -63,4 +64,18 @@ test('the first press on Extend shows the cost; the wallet is not asked for an u
   await expect(row.getByText('price unavailable')).toBeVisible({ timeout: 20_000 })
   await expect(row.getByRole('button', { name: 'Extend' })).toBeVisible()
   await expect(row.getByText('Approve in wallet…')).toHaveCount(0)
+})
+
+// The list leaves as a documented file: JSON with a schema member and CSV with a header, both naming the network and the day (FU-0186).
+test('the blob list downloads as JSON and as CSV', async ({ page }) => {
+  await open({ connected: true, tab: 'My Blobs' })(page)
+  const [json] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download the blob list (JSON)' }).click()])
+  expect(json.suggestedFilename()).toMatch(/^walrus-blobs-[a-z]+-\d{4}-\d{2}-\d{2}\.json$/)
+  const doc = JSON.parse(readFileSync((await json.path()) ?? '', 'utf8')) as { schema: string; blobs: unknown[] }
+  expect(doc.schema).toBe('meddleware.walrus-blob-list/1')
+  expect(doc.blobs.length).toBeGreaterThanOrEqual(4)
+  const [csv] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download the blob list (CSV)' }).click()])
+  expect(csv.suggestedFilename()).toMatch(/\.csv$/)
+  expect(readFileSync((await csv.path()) ?? '', 'utf8').startsWith('objectId,blobId,size,startEpoch,endEpoch,certified,deletable\r\n')).toBe(true)
+  await expect(page.getByRole('status').filter({ hasText: /^Saved walrus-blobs-/ }).first()).toBeAttached()
 })

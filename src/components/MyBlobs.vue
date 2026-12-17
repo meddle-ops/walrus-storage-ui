@@ -2,7 +2,7 @@
 // The connected wallet's Walrus blobs, one row per blob id, with Extend (add storage) and Certify (finish an upload from its stored
 // certificate). This component owns the data and runs the transactions; the rows are `BlobGroupRows`, the amount control `ExtendControl`.
 import { computed, nextTick, onMounted, ref, shallowRef, watch } from 'vue'
-import { UiButton, UiDataTable, UiEmptyState, UiLiveStatus, UiNotice, UiPanel } from '@meddleware/ui'
+import { UiButton, UiDataTable, UiEmptyState, UiExportButton, UiLiveStatus, UiNotice, UiPanel } from '@meddleware/ui'
 import { errorMessage } from '@meddleware/web-utils'
 import type { Transaction } from '@mysten/sui/transactions'
 import type { OwnedBlob } from '@meddleware/walrus-storage-client'
@@ -19,6 +19,7 @@ import { walrusNetwork } from '../config.js'
 import { walrusClient, walrusLib } from '../walrus.js'
 import { useOwnedBlobs } from '../composables/useOwnedBlobs.js'
 import { groupBlobs } from '../blob-groups.js'
+import { blobListCsv, blobListJson, exportFileName } from '../export-blobs.js'
 import BlobGroupRows from './BlobGroupRows.vue'
 
 // Browser storage that never throws (blocked site data falls back to memory for this page).
@@ -186,6 +187,23 @@ watch(
   <UiPanel title="My Blobs" :level="3">
     <p class="bar">
       <UiButton size="sm" variant="secondary" :disabled="!address" :busy="loading" @click="refresh">Refresh</UiButton>
+      <!-- Take the list with you: the same rows as a table (CSV) or as a documented JSON file. Nothing is built until a button is pressed. -->
+      <UiExportButton
+        label="Download the blob list (CSV)"
+        :filename="exportFileName(walrusNetwork ?? 'walrus', new Date(), 'csv')"
+        mime="text/csv"
+        format="csv"
+        :disabled="!address || !blobs.length"
+        :build="() => blobListCsv(blobs)"
+      />
+      <UiExportButton
+        label="Download the blob list (JSON)"
+        :filename="exportFileName(walrusNetwork ?? 'walrus', new Date(), 'json')"
+        mime="application/json"
+        format="json"
+        :disabled="!address || !blobs.length"
+        :build="() => blobListJson(blobs, walrusNetwork ?? 'walrus', address, new Date())"
+      />
     </p>
     <UiLiveStatus label="Blobs" :message="loading ? 'Loading your blobs…' : ''" />
 
@@ -225,8 +243,11 @@ watch(
 </template>
 
 <style scoped>
-/* Space under the refresh button. */
+/* The refresh button and the two downloads sit in one row that wraps on a narrow screen. */
 .bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
   margin: 0 0 var(--space-xs);
 }
 </style>
