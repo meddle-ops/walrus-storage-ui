@@ -19,6 +19,7 @@ import { walrusNetwork } from '../config.js'
 import { walrusClient, walrusLib } from '../walrus.js'
 import { useOwnedBlobs } from '../composables/useOwnedBlobs.js'
 import { groupBlobs } from '../blob-groups.js'
+// The names and content of the two downloads (the formats themselves live in the client library, so every tool writes the same file).
 import { blobListCsv, blobListJson, exportFileName } from '../export-blobs.js'
 import BlobGroupRows from './BlobGroupRows.vue'
 
@@ -188,6 +189,7 @@ watch(
     <p class="bar">
       <UiButton size="sm" variant="secondary" :disabled="!address" :busy="loading" @click="refresh">Refresh</UiButton>
       <!-- Take the list with you: the same rows as a table (CSV) or as a documented JSON file. Nothing is built until a button is pressed. -->
+      <!-- The label says the content and the format (a screen reader hears it out of context); the file name carries the network and the UTC day. -->
       <UiExportButton
         label="Download the blob list (CSV)"
         :filename="exportFileName(walrusNetwork ?? 'walrus', new Date(), 'csv')"
@@ -196,6 +198,8 @@ watch(
         :disabled="!address || !blobs.length"
         :build="() => blobListCsv(blobs)"
       />
+      <!-- Two files, not one with a switch: a person looks for the format they will open, and each button's name says it. -->
+      <!-- The JSON form names the owner and the time too, which a table cannot; both are inert until there is something to list. -->
       <UiExportButton
         label="Download the blob list (JSON)"
         :filename="exportFileName(walrusNetwork ?? 'walrus', new Date(), 'json')"
@@ -243,7 +247,7 @@ watch(
 </template>
 
 <style scoped>
-/* The refresh button and the two downloads sit in one row that wraps on a narrow screen. */
+/* The refresh button and the two downloads sit in one row that wraps on a narrow screen, with the spacing the design tokens give (no fixed lengths). */
 .bar {
   display: flex;
   flex-wrap: wrap;
