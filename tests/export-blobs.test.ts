@@ -1,6 +1,6 @@
 // Tests of the blob-list downloads (FU-0186): the file names carry the network and the UTC day, the JSON names the canonical owner and round-trips through the client's reader, and the CSV is the table.
 import { describe, expect, it } from 'vitest'
-import { parseBlobListCsv, parseBlobListJson } from '@meddleware/walrus-storage-client'
+import { parseBlobListCsv, parseBlobListJson } from '@meddleware/walrus-storage-client/export'
 import type { OwnedBlob } from '@meddleware/walrus-storage-client'
 import { blobListCsv, blobListJson, exportFileName } from '../src/export-blobs.js'
 

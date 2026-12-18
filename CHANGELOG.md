@@ -6,6 +6,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+## [0.1.82] - 2026-12-18
+
+### Changed
+
+- A failed upload through the gated relay now reads as a plain sentence and a next step (the upload widget of walrus-storage-kit 0.1.47 with walrus-storage-client 0.0.39), not the SDK's status text (FU-0280).
+- The blob-list downloads import the client's `./export` entry (walrus-storage-client 0.0.40), which has no Walrus SDK import. Release 0.1.80 had imported the client root, which put the SDK's JavaScript into the main chunk (536 kB); it is 457 kB again and the build no longer warns of an ineffective dynamic import.
+
 ## [0.1.81] - 2026-12-17
 
 ### Changed
