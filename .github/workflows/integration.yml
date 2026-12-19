@@ -38,7 +38,7 @@ jobs:
       # ── localnet testbed (enable once upload.localnet.spec.ts is un-fixme'd) ──────────────────
       # - name: Checkout walrus-storage-client + access-gate-sui, bring up testbed
       #   run: |
-      #     git clone --depth 1 https://github.com/meddleware-org/walrus-storage-client ../walrus-storage-client
+      #     git clone --depth 1 https://github.com/meddleware-hq/walrus-storage-client ../walrus-storage-client
       #     ( cd ../walrus-storage-client/localnet && bash scripts/up.sh && bash scripts/bootstrap-localnet.sh )
       #     set -a && source ../walrus-storage-client/localnet/.env.localnet && set +a
 
