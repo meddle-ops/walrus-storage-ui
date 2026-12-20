@@ -4,6 +4,12 @@ All notable changes to `@meddleware/walrus-storage-ui` are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows
 [Semantic Versioning](https://semver.org/). Before 0.2.0, breaking changes ship as patch releases.
 
+## [0.1.85] - 2026-12-20
+
+### Fixed
+
+- The release workflow now builds the image: the merge-and-sign job was skipped when the green-CI read made the fallback CI job skip, so the previous release published to npm without an image. Every job below the fallback has an explicit condition.
+
 ## [0.1.84] - 2026-12-20
 
 ### Changed
