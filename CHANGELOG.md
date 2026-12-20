@@ -4,7 +4,12 @@ All notable changes to `@meddleware/walrus-storage-ui` are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows
 [Semantic Versioning](https://semver.org/). Before 0.2.0, breaking changes ship as patch releases.
 
-## [Unreleased]
+## [0.1.84] - 2026-12-20
+
+### Changed
+
+- Platform packages moved to their latest releases (`@meddleware/design-tokens` 0.1.19, `@meddleware/ui` 0.1.52, `@meddleware/walrus-storage-client` 0.0.42, `@meddleware/walrus-storage-kit` 0.1.49, `@meddleware/web-utils` 0.0.10, `@meddleware/access-gate-client` 0.0.20, `@meddleware/frontend-config` 0.0.24, `@meddleware/wallet-adapter` 0.0.29).
+- The browser-test workflow is read from `meddleware-hq/web-foundation` (the foundation packages moved into that one repository).
 
 ## [0.1.83] - 2026-12-19
 
