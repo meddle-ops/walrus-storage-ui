@@ -67,7 +67,7 @@
     "@meddleware/wallet-adapter": ">=0.0.22 <0.2.0"
   },
   "devDependencies": {
-    "@lhci/cli": "^0.17.0",
+    "@lhci/cli": "^0.18.0",
     "@meddleware/access-gate-client": "^0.0.20",
     "@meddleware/frontend-config": "^0.0.24",
     "@meddleware/wallet-adapter": "^0.0.29",
