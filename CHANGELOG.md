@@ -14,6 +14,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
   not limited.
 - The image takes the mainnet gate's settings: `VITE_ACCESS_GATE_SOULBOUND_MAINNET` is a Dockerfile build argument (the header listed it, the
   file did not declare it), and the release workflow passes it and `VITE_ACCESS_GATE_ID_MAINNET`.
+- Mainnet is offered only with the relay gate's id as well as the published `access_gate` record. With the record alone the app would have
+  taken the gated relay for an open one, and the relay would have refused the file after the storage and the tip were paid.
 
 ### Added
 

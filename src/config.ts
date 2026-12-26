@@ -66,14 +66,16 @@ function inspect(net: string, envSource: EnvSource): { offered: boolean; cause: 
   if (net !== 'testnet' && net !== 'mainnet') return { offered: false, cause: null }
   const NET = net.toUpperCase()
   const gateId = envSource[`VITE_ACCESS_GATE_ID_${NET}`]
-  // Mainnet opens only with its published `access_gate` record (decision D168, audit OQ1): without it a mainnet build would take uploads
-  // ungated, through the relay, and skip the platform commission the gate enforces. Testnet stays usable with nothing set.
+  // Mainnet opens only with its published `access_gate` record and the relay gate's id (decision D168, audit OQ1): without them a mainnet
+  // build would take uploads ungated and skip the platform commission the gate enforces. Testnet stays usable with nothing set.
   if (net === 'mainnet' && !gateId) {
     try {
       accessGateDeployment(net)
     } catch {
       return { offered: false, cause: 'no access_gate deployment is recorded for mainnet' }
     }
+    // The record alone is not enough: the app would take a gated relay for an open one, and the person would pay before it refuses the file.
+    return { offered: true, cause: 'VITE_ACCESS_GATE_ID_MAINNET is not set: on mainnet files are stored only through the gated relay' }
   }
   if (gateId) {
     try {
