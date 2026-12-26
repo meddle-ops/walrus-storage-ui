@@ -14,7 +14,8 @@ import {
   type ExistingCopy,
   type UploadProgress,
 } from '@meddleware/walrus-storage-client/flow'
-import { availability, relayHosts, uploadRelayMaxTipMist, walrusNetwork } from '../config.js'
+import { formatBytes } from '@meddleware/web-utils'
+import { availability, relayHosts, uploadRelayMaxBytes, uploadRelayMaxTipMist, walrusNetwork } from '../config.js'
 import { buildExecutor, getSuiClient, useWallet } from '../wallet.js'
 import { walrusClient, walrusLib, walrusWasmUrl } from '../walrus.js'
 
@@ -71,11 +72,20 @@ export function useStorageUpload(gate: () => AccessGateState) {
     if (!account.value) throw new Error('Connect your wallet first.')
     const net = walrusNetwork.value
     if (!net) throw new Error(availability.value.message ?? 'Walrus storage is not available here.')
+    const publicHost = relayHosts(net).public
+    // Before the wallet is asked for anything: a body over the limit is refused only when it reaches the relay, with everything already
+    // paid, and trying again can never help. The public relay has no such limit.
+    const maxBytes = uploadRelayMaxBytes()
+    if (opts.relayHost !== publicHost && bytes.length > maxBytes) {
+      const size = formatBytes(bytes.length)
+      const limit = formatBytes(maxBytes)
+      throw new Error(`This file is too large for the relay: it is ${size}, and the relay takes up to ${limit}. Nothing was charged. Choose a smaller file, or split this one.`)
+    }
     const executor = await buildExecutor()
     const address = account.value.address
     const access = accessFor({
       relayHost: opts.relayHost,
-      publicHost: relayHosts(net).public,
+      publicHost,
       address,
       network: net,
       executor,

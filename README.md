@@ -38,6 +38,7 @@ All `VITE_*` vars are baked into the static bundle at build time.
 | `VITE_ACCESS_GATE_SOULBOUND_TESTNET` | `false` | `true` if NFTs are soulbound |
 | `VITE_ACCESS_GATE_ID_MAINNET` | — | Gate object ID (mainnet) |
 | `VITE_UPLOAD_RELAY_MAX_TIP_MIST` | `5000000` | Max relay tip cap in MIST (0.005 SUI) |
+| `VITE_UPLOAD_RELAY_MAX_BYTES` | `100000000` | Largest file the configured relay takes, in bytes (100 MB); set it to your gateway's `MAX_BODY_BYTES`. A larger file is refused before anything is paid; the public relay is not limited |
 
 The `access_gate` package and `PlatformConfig` come from the published deployment
 (`relayGateConfig` in `@meddleware/walrus-storage-kit`) — a deployment only configures the values listed

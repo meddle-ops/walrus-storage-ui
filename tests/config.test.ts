@@ -6,8 +6,10 @@ import { PUBLIC_WALRUS_RELAY_HOSTS, useAccessGate } from '@meddleware/walrus-sto
 import {
   availabilityOf,
   relayHosts,
+  uploadRelayMaxBytes,
   uploadRelayMaxTipMist,
   accessGate,
+  DEFAULT_UPLOAD_RELAY_MAX_BYTES,
   DEFAULT_UPLOAD_RELAY_MAX_TIP_MIST,
   type EnvSource,
 } from '../src/config.js'
@@ -37,6 +39,27 @@ describe('uploadRelayMaxTipMist', () => {
     expect(uploadRelayMaxTipMist({ VITE_UPLOAD_RELAY_MAX_TIP_MIST: 'nonsense' })).toBe(
       DEFAULT_UPLOAD_RELAY_MAX_TIP_MIST,
     )
+  })
+})
+
+// The size limit: Meddleware's gateway limit by default, and only valid positive values.
+describe('uploadRelayMaxBytes', () => {
+  // 100 MB decimal, the gateway's MAX_BODY_BYTES; 100 MiB would let through files the gateway refuses after payment.
+  it('defaults to 100 MB, decimal', () => {
+    expect(DEFAULT_UPLOAD_RELAY_MAX_BYTES).toBe(100_000_000)
+    expect(uploadRelayMaxBytes({})).toBe(DEFAULT_UPLOAD_RELAY_MAX_BYTES)
+  })
+
+  // A deployment with another gateway sets that gateway's limit.
+  it('uses a valid positive override', () => {
+    expect(uploadRelayMaxBytes({ VITE_UPLOAD_RELAY_MAX_BYTES: '262144' })).toBe(262_144)
+  })
+
+  // An unset GitHub variable arrives as an empty string, which must not mean "nothing may be uploaded".
+  it('falls back on an empty, non-positive or unparseable value', () => {
+    for (const bad of ['', '0', '-1', 'nonsense']) {
+      expect(uploadRelayMaxBytes({ VITE_UPLOAD_RELAY_MAX_BYTES: bad })).toBe(DEFAULT_UPLOAD_RELAY_MAX_BYTES)
+    }
   })
 })
 

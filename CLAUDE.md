@@ -57,6 +57,13 @@ MIST (0.005 SUI) fallback — the workspace-wide ceiling, ~8× the Meddleware re
 relay asks for the minimum; this prevents overpayment. Set it via the Docker `--build-arg` to
 give a deployment control over its tip ceiling.
 
+## Env var: uploadRelayMaxBytes
+
+`src/config.ts` reads `VITE_UPLOAD_RELAY_MAX_BYTES` with a 100,000,000 byte fallback: the `MAX_BODY_BYTES` of Meddleware's gateway.
+The gateway answers 413 only when the body arrives, after the pass use, the storage and the tip are paid, and a retry of the same file
+can never succeed, so `performUpload` refuses a larger file before it touches the wallet. The public relay is exempt. A deployment with
+another gateway sets the variable to that gateway's limit.
+
 ## Key source files
 
 | File | Purpose |

@@ -141,6 +141,22 @@ export function uploadRelayMaxTipMist(envSource: EnvSource = env): number {
 }
 
 /**
+ * Default size limit (bytes) of the configured relay when `VITE_UPLOAD_RELAY_MAX_BYTES` is unset: 100 MB, decimal. It is what
+ * Meddleware's gateway takes (its `MAX_BODY_BYTES`), which is the request-body limit of the Cloudflare plan in front of it.
+ */
+export const DEFAULT_UPLOAD_RELAY_MAX_BYTES = 100_000_000
+
+/**
+ * Largest file, in bytes, the configured relay takes, from `VITE_UPLOAD_RELAY_MAX_BYTES`. The gateway refuses a larger body only when it
+ * arrives, after the pass, the storage and the tip are paid for, so the app has to refuse it first. A non-positive or unparseable value
+ * falls back to {@link DEFAULT_UPLOAD_RELAY_MAX_BYTES}.
+ */
+export function uploadRelayMaxBytes(envSource: EnvSource = env): number {
+  const parsed = Number(envSource.VITE_UPLOAD_RELAY_MAX_BYTES)
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : DEFAULT_UPLOAD_RELAY_MAX_BYTES
+}
+
+/**
  * The optional NFT access gate for a network: the deployment supplies only the Gate id and soulbound
  * flag (`VITE_ACCESS_GATE_*_{NET}`); `relayGateConfig` fixes the package and `PlatformConfig` to the
  * published deployment (commission enforcement), and the price is read from the gate on the chain.

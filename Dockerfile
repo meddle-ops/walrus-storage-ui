@@ -17,6 +17,7 @@
 #   VITE_ACCESS_GATE_ID_{NET}          — the gate owner's Gate shared object ID (from create_gate)
 #   VITE_ACCESS_GATE_SOULBOUND_{NET}   — "true" if soulbound (optional, default false)
 #   VITE_UPLOAD_RELAY_MAX_TIP_MIST     — max relay tip cap in MIST (optional, default 5000000; leave the repository variable unset)
+#   VITE_UPLOAD_RELAY_MAX_BYTES        — largest file the configured relay takes, in bytes (optional, default 100000000; the gateway's MAX_BODY_BYTES)
 # packageId and platformConfigId are hardcoded in @meddleware/walrus-storage-kit constants.
 # Content-Security-Policy served by static-server (verified 2026-09-30: production build loaded in
 # Chromium under this policy with zero violations). script-src stays 'self' plus 'wasm-unsafe-eval' (Walrus / Move bytecode WebAssembly); connect-src allows
@@ -41,6 +42,7 @@ ARG VITE_ACCESS_GATE_ID_TESTNET
 ARG VITE_ACCESS_GATE_SOULBOUND_TESTNET
 ARG VITE_ACCESS_GATE_ID_MAINNET
 ARG VITE_UPLOAD_RELAY_MAX_TIP_MIST
+ARG VITE_UPLOAD_RELAY_MAX_BYTES
 
 ENV VITE_NETWORK=${VITE_NETWORK} \
     VITE_WALRUS_RELAY_TESTNET=${VITE_WALRUS_RELAY_TESTNET} \
@@ -48,7 +50,8 @@ ENV VITE_NETWORK=${VITE_NETWORK} \
     VITE_ACCESS_GATE_ID_TESTNET=${VITE_ACCESS_GATE_ID_TESTNET} \
     VITE_ACCESS_GATE_SOULBOUND_TESTNET=${VITE_ACCESS_GATE_SOULBOUND_TESTNET} \
     VITE_ACCESS_GATE_ID_MAINNET=${VITE_ACCESS_GATE_ID_MAINNET} \
-    VITE_UPLOAD_RELAY_MAX_TIP_MIST=${VITE_UPLOAD_RELAY_MAX_TIP_MIST}
+    VITE_UPLOAD_RELAY_MAX_TIP_MIST=${VITE_UPLOAD_RELAY_MAX_TIP_MIST} \
+    VITE_UPLOAD_RELAY_MAX_BYTES=${VITE_UPLOAD_RELAY_MAX_BYTES}
 
 RUN npm run build && npm run check:bundle && npm run licenses
 ARG CSP

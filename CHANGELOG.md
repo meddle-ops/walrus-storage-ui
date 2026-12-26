@@ -4,6 +4,15 @@ All notable changes to `@meddleware/walrus-storage-ui` are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows
 [Semantic Versioning](https://semver.org/). Before 0.2.0, breaking changes ship as patch releases.
 
+## [Unreleased]
+
+### Fixed
+
+- A file larger than the relay takes (100 MB for Meddleware's relay) is refused before the wallet is asked for anything. Until now the
+  pass use, the storage and the tip were paid first, the relay then refused the upload, and trying again could not succeed. The limit is
+  `VITE_UPLOAD_RELAY_MAX_BYTES` (default `100000000`), for a deployment whose gateway has another `MAX_BODY_BYTES`; the public relay is
+  not limited.
+
 ## [0.1.86] - 2026-12-25
 
 - Dependencies: @meddleware/walrus-storage-client ^0.0.43 and @meddleware/walrus-storage-kit ^0.1.50 (the current releases; no API change).
