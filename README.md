@@ -35,8 +35,9 @@ All `VITE_*` vars are baked into the static bundle at build time.
 | `VITE_WALRUS_RELAY_TESTNET` | Public Mysten relay | Meddleware relay URL for testnet (https; plain http only on localhost) |
 | `VITE_WALRUS_RELAY_MAINNET` | Public Mysten relay | Meddleware relay URL for mainnet (https; plain http only on localhost) |
 | `VITE_ACCESS_GATE_ID_TESTNET` | — | Gate object ID (testnet; unset = no gate) |
-| `VITE_ACCESS_GATE_SOULBOUND_TESTNET` | `false` | `true` if NFTs are soulbound |
-| `VITE_ACCESS_GATE_ID_MAINNET` | — | Gate object ID (mainnet) |
+| `VITE_ACCESS_GATE_SOULBOUND_TESTNET` | `false` | `true` if the gate's passes are soulbound (testnet). It must match the gate: the app uses it to choose how a pass is spent |
+| `VITE_ACCESS_GATE_ID_MAINNET` | — | Gate object ID (mainnet; unset = no gate) |
+| `VITE_ACCESS_GATE_SOULBOUND_MAINNET` | `false` | `true` if the gate's passes are soulbound (mainnet) |
 | `VITE_UPLOAD_RELAY_MAX_TIP_MIST` | `5000000` | Max relay tip cap in MIST (0.005 SUI) |
 | `VITE_UPLOAD_RELAY_MAX_BYTES` | `100000000` | Largest file the configured relay takes, in bytes (100 MB); set it to your gateway's `MAX_BODY_BYTES`. A larger file is refused before anything is paid; the public relay is not limited |
 

@@ -12,6 +12,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
   pass use, the storage and the tip were paid first, the relay then refused the upload, and trying again could not succeed. The limit is
   `VITE_UPLOAD_RELAY_MAX_BYTES` (default `100000000`), for a deployment whose gateway has another `MAX_BODY_BYTES`; the public relay is
   not limited.
+- The image takes the mainnet gate's settings: `VITE_ACCESS_GATE_SOULBOUND_MAINNET` is a Dockerfile build argument (the header listed it, the
+  file did not declare it), and the release workflow passes it and `VITE_ACCESS_GATE_ID_MAINNET`.
+
+### Added
+
+- `tests/env-example.test.ts`: every `VITE_*` setting the code reads is in `.env.example` and can be given to an image build, and the Dockerfile
+  offers none that nothing reads.
 
 ## [0.1.86] - 2026-12-25
 
